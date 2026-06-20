@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denguard - 5-Day Forecast</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* === RESET & BASE STYLES === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(0, 10, 30, 0.3), rgba(0, 10, 30, 0.3)), url('network.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            overflow: hidden; 
+        }
+
+        /* === SIDEBAR === */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: rgba(30, 64, 175, 0.65); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 25px;
+        }
+        
+        .logo-img { 
+            width: 140px; height: auto; border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .nav-links { list-style: none; flex: 1; }
+        .nav-links li { margin-bottom: 8px; }
+
+        .nav-links a {
+            display: flex; align-items: center; padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.9); text-decoration: none;
+            border-radius: 12px; transition: all 0.3s;
+            font-weight: 600; font-size: 0.95rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 255, 255, 0.25); color: white;
+            transform: translateX(5px); box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-links i { width: 30px; font-size: 1.1em; text-align: center; margin-right: 5px; }
+        
+        .logout-container { margin-top: auto; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; }
+        .logout-btn {
+            width: 100%; padding: 12px; background: rgba(220, 38, 38, 0.75); 
+            color: white; border: none; border-radius: 10px; cursor: pointer;
+            font-weight: bold; display: flex; align-items: center; justify-content: center;
+            gap: 10px; transition: all 0.3s;
+        }
+        .logout-btn:hover { background: rgba(220, 38, 38, 1); }
+
+        /* === MAIN CONTENT === */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 30px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .header {
+            margin-bottom: 30px; color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .header h1 { font-size: 2.5rem; font-weight: 700; }
+        .header p { opacity: 0.9; }
+
+        /* === FORECAST CONTROLS === */
+        .control-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .control-card select {
+            padding: 10px; border-radius: 8px; border: 1px solid #ccc;
+            flex: 1; font-size: 1rem;
+        }
+
+        .btn-predict {
+            padding: 10px 25px; background: #2563eb; color: white;
+            border: none; border-radius: 8px; font-weight: bold; cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-predict:hover { background: #1d4ed8; }
+
+        /* === FORECAST CARDS (FIXED ROW LAYOUT) === */
+        #forecast-result-container {
+            display: flex;             /* Forces items in a row */
+            flex-wrap: nowrap;         /* NEVER wrap to the next line */
+            overflow-x: auto;          /* Scroll horizontally if space runs out */
+            gap: 15px;
+            padding-bottom: 15px;      /* Space for scrollbar */
+            margin-bottom: 20px;
+            justify-content: flex-start; 
+        }
+
+        /* Custom Scrollbar Styling */
+        #forecast-result-container::-webkit-scrollbar { height: 8px; }
+        #forecast-result-container::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); border-radius: 10px; }
+        #forecast-result-container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.5); border-radius: 10px; }
+
+        .forecast-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            
+            /* FORCE WIDTH */
+            flex: 0 0 200px;           /* Fixed width of 200px per card */
+            min-width: 200px;          /* Cannot shrink smaller than 200px */
+            transition: transform 0.2s;
+        }
+        .forecast-card:hover { transform: translateY(-5px); }
+
+        .forecast-card h4 { margin-bottom: 10px; color: #333; font-size: 1em; font-weight: 800; }
+        .forecast-card p { margin: 5px 0; color: #555; font-size: 0.9em; }
+
+        /* === CHART SECTION === */
+        .chart-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 25px;
+            height: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .sidebar { width: 70px; padding: 20px 10px; }
+            .logo-img { width: 45px; } 
+            .logo-text, .link-text { display: none; }
+            .main-content { margin-left: 70px; }
+            .control-card { flex-direction: column; }
+            .btn-predict { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo-container">
+            <img src="232665234.png" alt="Denguard Logo" class="logo-img">
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i class="fas fa-home"></i> <span class="link-text">Dashboard</span></a></li>
+            
+            <li><a href="forecast.html" class="active"><i class="fas fa-calendar-alt"></i> <span class="link-text">5-Day Forecast</span></a></li>
+            
+            <li><a href="history.html"><i class="fas fa-history"></i> <span class="link-text">Prediction History</span></a></li>
+            <li><a href="user_alerts.html"><i class="fas fa-exclamation-triangle"></i> <span class="link-text">View Alerts</span></a></li>
+            <li><a href="analytics.html"><i class="fas fa-chart-pie"></i> <span class="link-text">Analytics</span></a></li>
+            <li><a href="education.html"><i class="fas fa-book-medical"></i> <span class="link-text">Prevention Hub</span></a></li>
+            
+            <li class="admin-link" style="display: none;"><a href="prediction.html"><i class="fas fa-virus"></i> <span class="link-text">Admin: Predict</span></a></li>
+            <li class="admin-link" style="display: none;"><a href="admin_map_override.html"><i class="fas fa-map-marked-alt"></i> <span class="link-text">Admin: Map</span></a></li>
+            <li class="admin-link" style="display: none;"><a href="admin_alerts.html"><i class="fas fa-bullhorn"></i> <span class="link-text">Admin: Alerts</span></a></li>
+        </ul>
+
+        <div class="logout-container">
+            <button id="logout-button" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> <span class="link-text">Log Out</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="header">
+            <h1>5-Day Future Forecast</h1>
+            <p>Predict Dengue risk levels for the upcoming week based on weather patterns.</p>
+        </div>
+
+        <div class="control-card">
+            <form id="forecast-form" style="display: flex; width: 100%; gap: 15px; align-items: center; flex-wrap: wrap;">
+                <label for="forecast-location" style="font-weight: bold; color: #333;">Select Region:</label>
+                <select id="forecast-location" required>
+                    <option value="" disabled selected>Choose a state...</option>
+                    <option value="johor">Johor</option>
+                    <option value="kedah">Kedah</option>
+                    <option value="kelantan">Kelantan</option>
+                    <option value="melaka">Melaka</option>
+                    <option value="negeri sembilan">Negeri Sembilan</option>
+                    <option value="pahang">Pahang</option>
+                    <option value="perak">Perak</option>
+                    <option value="perlis">Perlis</option>
+                    <option value="pulau pinang">Pulau Pinang</option>
+                    <option value="sabah">Sabah</option>
+                    <option value="sarawak">Sarawak</option>
+                    <option value="selangor">Selangor</option>
+                    <option value="terengganu">Terengganu</option>
+                    <option value="kuala lumpur">Kuala Lumpur</option>
+                    <option value="putrajaya">Putrajaya</option>
+                    <option value="labuan">Labuan</option>
+                </select>
+                <button type="submit" class="btn-predict">
+                    <i class="fas fa-search-location"></i> Generate Forecast
+                </button>
+            </form>
+        </div>
+
+        <div id="forecast-result-container">
+            <p style="color: white; font-style: italic; margin: auto;">Select a location above to see the AI prediction.</p>
+        </div>
+
+        <div class="chart-section">
+            <h3 style="margin-bottom: 15px; color:#1e3a8a;"><i class="fas fa-chart-line"></i> Risk Trend Analysis</h3>
+            <div style="position: relative; height: 90%; width: 100%;">
+                <canvas id="forecastChart"></canvas>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denguard - Prevention Hub</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* === RESET & BASE STYLES === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(0, 10, 30, 0.3), rgba(0, 10, 30, 0.3)), url('network.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            overflow: hidden; 
+        }
+
+        /* === SIDEBAR === */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: rgba(30, 64, 175, 0.65); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 25px;
+        }
+        
+        .logo-img { 
+            width: 140px; height: auto; border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .nav-links { list-style: none; flex: 1; }
+        .nav-links li { margin-bottom: 8px; }
+
+        .nav-links a {
+            display: flex; align-items: center; padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.9); text-decoration: none;
+            border-radius: 12px; transition: all 0.3s;
+            font-weight: 600; font-size: 0.95rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 255, 255, 0.25); color: white;
+            transform: translateX(5px); box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-links i { width: 30px; font-size: 1.1em; text-align: center; margin-right: 5px; }
+        
+        .logout-container { margin-top: auto; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; }
+        .logout-btn {
+            width: 100%; padding: 12px; background: rgba(220, 38, 38, 0.75); 
+            color: white; border: none; border-radius: 10px; cursor: pointer;
+            font-weight: bold; display: flex; align-items: center; justify-content: center;
+            gap: 10px; transition: all 0.3s;
+        }
+        .logout-btn:hover { background: rgba(220, 38, 38, 1); }
+
+        /* === MAIN CONTENT === */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 30px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .header {
+            margin-bottom: 30px; color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .header h1 { font-size: 2.5rem; font-weight: 700; }
+        .header p { opacity: 0.9; }
+
+        /* === SLIDESHOW CONTAINER === */
+        .slideshow-container {
+            width: 100%;
+            height: 350px; /* Fixed height for consistency */
+            position: relative;
+            margin-bottom: 30px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.3);
+            background: rgba(0,0,0,0.5); /* Darker backdrop for better contrast */
+        }
+
+        .mySlides {
+            display: none;
+            height: 100%;
+            width: 100%;
+        }
+
+        .slide-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Fills the box nicely */
+        }
+
+        /* Caption Text */
+        .text {
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 15px 25px;
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.6); /* Dark glass background */
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* Fading animation */
+        .fade {
+            animation-name: fade;
+            animation-duration: 1.5s;
+        }
+
+        @keyframes fade {
+            from {opacity: .4} 
+            to {opacity: 1}
+        }
+
+        /* === EDUCATION GRID === */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* === GLASS CARDS === */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover { transform: translateY(-5px); }
+
+        .card-title {
+            font-size: 1.4rem; color: #1e3a8a; margin-bottom: 15px;
+            display: flex; align-items: center; gap: 10px;
+            border-bottom: 2px solid #e5e7eb; padding-bottom: 10px;
+        }
+
+        .info-list { list-style: none; }
+        .info-list li {
+            margin-bottom: 12px; font-size: 1rem; color: #4b5563;
+            display: flex; align-items: start; gap: 10px;
+        }
+        .info-list li i { color: #10b981; margin-top: 4px; }
+        
+        .symptom-card li i { color: #ef4444; } 
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .sidebar { width: 70px; padding: 20px 10px; }
+            .logo-img { width: 45px; } 
+            .logo-text, .link-text { display: none; }
+            .main-content { margin-left: 70px; }
+            .edu-grid { grid-template-columns: 1fr; }
+            .slideshow-container { height: 200px; } /* Smaller height on mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo-container">
+            <img src="232665234.png" alt="Denguard Logo" class="logo-img">
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i class="fas fa-home"></i> <span class="link-text">Dashboard</span></a></li>
+            <li><a href="forecast.html"><i class="fas fa-calendar-alt"></i> <span class="link-text">5-Day Forecast</span></a></li>
+            <li><a href="history.html"><i class="fas fa-history"></i> <span class="link-text">Prediction History</span></a></li>
+            <li><a href="user_alerts.html"><i class="fas fa-exclamation-triangle"></i> <span class="link-text">View Alerts</span></a></li>
+            <li><a href="analytics.html"><i class="fas fa-chart-pie"></i> <span class="link-text">Analytics</span></a></li>
+            
+            <li><a href="education.html" class="active"><i class="fas fa-book-medical"></i> <span class="link-text">Prevention Hub</span></a></li>
+            
+            <li class="admin-link" style="display: none;"><a href="prediction.html"><i class="fas fa-virus"></i> <span class="link-text">Admin: Predict</span></a></li>
+            <li class="admin-link" style="display: none;"><a href="admin_map_override.html"><i class="fas fa-map-marked-alt"></i> <span class="link-text">Admin: Map</span></a></li>
+            <li class="admin-link" style="display: none;"><a href="admin_alerts.html"><i class="fas fa-bullhorn"></i> <span class="link-text">Admin: Alerts</span></a></li>
+        </ul>
+
+        <div class="logout-container">
+            <button id="logout-button" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> <span class="link-text">Log Out</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="header">
+            <h1>Community Education</h1>
+            <p>Guidelines on how to prevent Dengue and stay safe.</p>
+        </div>
+
+        <div class="slideshow-container">
+            <div class="mySlides fade">
+                <img src="slide1.jpg" class="slide-img" alt="Fogging Operation">
+                <div class="text"><i class="fas fa-spray-can"></i> Step 1: Vector Control (Fogging)</div>
+            </div>
+
+            <div class="mySlides fade">
+                <img src="slide2.jpg" class="slide-img" alt="Stagnant Water">
+                <div class="text"><i class="fas fa-tint-slash"></i> Step 2: Remove Stagnant Water</div>
+            </div>
+
+            <div class="mySlides fade">
+                <img src="slide3.jpg" class="slide-img" style="object-fit: contain; background: white;" alt="Prevention Guidelines">
+                <div class="text" style="color: #333; background: rgba(255,255,255,0.8);"><i class="fas fa-list-alt"></i> Step 3: Complete Prevention Guide</div>
+            </div>
+        </div>
+
+        <div class="edu-grid">
+            
+            <div class="glass-card">
+                <h3 class="card-title"><i class="fas fa-shield-alt"></i> The 5-Step Prevention</h3>
+                <ul class="info-list">
+                    <li><i class="fas fa-check-circle"></i> Change water in vases/bowls on alternate days.</li>
+                    <li><i class="fas fa-check-circle"></i> Turn over all water storage containers.</li>
+                    <li><i class="fas fa-check-circle"></i> Cover bamboo pole holders when not in use.</li>
+                    <li><i class="fas fa-check-circle"></i> Clear blockages and put BTI insecticide in roof gutters.</li>
+                    <li><i class="fas fa-check-circle"></i> Remove water from flower pot plates.</li>
+                </ul>
+            </div>
+
+            <div class="glass-card symptom-card">
+                <h3 class="card-title" style="color: #c0392b;"><i class="fas fa-heartbeat"></i> Symptom Checker</h3>
+                <p style="margin-bottom:15px; font-size: 0.9em; color:#666;">If you experience these, see a doctor immediately:</p>
+                <ul class="info-list">
+                    <li><i class="fas fa-exclamation-circle"></i> Sudden high fever (40°C/104°F)</li>
+                    <li><i class="fas fa-exclamation-circle"></i> Severe headaches & pain behind eyes</li>
+                    <li><i class="fas fa-exclamation-circle"></i> Severe joint and muscle pain</li>
+                    <li><i class="fas fa-exclamation-circle"></i> Fatigue & Nausea</li>
+                    <li><i class="fas fa-exclamation-circle"></i> Skin Rash (appears 2-5 days after fever)</li>
+                </ul>
+            </div>
+
+            <div class="glass-card">
+                <h3 class="card-title"><i class="fas fa-user-shield"></i> Personal Protection</h3>
+                <ul class="info-list">
+                    <li><i class="fas fa-spray-can"></i> <strong>Use Repellent:</strong> Apply insect repellent containing DEET, Picaridin, or IR3535.</li>
+                    <li><i class="fas fa-tshirt"></i> <strong>Clothing:</strong> Wear long-sleeved shirts and long pants.</li>
+                    <li><i class="fas fa-home"></i> <strong>Screens:</strong> Use window and door screens to keep mosquitoes out.</li>
+                    <li><i class="fas fa-clock"></i> <strong>Peak Hours:</strong> Be extra careful during early morning and late afternoon.</li>
+                </ul>
+            </div>
+
+            <div class="glass-card" style="background: rgba(254, 226, 226, 0.9); border-color: #fca5a5;">
+                <h3 class="card-title" style="color: #b91c1c;"><i class="fas fa-ambulance"></i> Emergency Contacts</h3>
+                <ul class="info-list">
+                    <li><i class="fas fa-phone-alt" style="color:#b91c1c;"></i> <strong>999:</strong> Emergency Ambulance</li>
+                    <li><i class="fas fa-hospital" style="color:#b91c1c;"></i> <strong>1-800-888-333:</strong> National Dengue Hotline</li>
+                    <li><i class="fas fa-map-marker-alt" style="color:#b91c1c;"></i> <strong>Nearest Clinic:</strong> <a href="#" style="color: #b91c1c; font-weight:bold;">Find on Google Maps</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    
+    <script>
+        let slideIndex = 0;
+        showSlides();
+
+        function showSlides() {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            
+            // If no images found, don't crash
+            if(slides.length === 0) return;
+
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) {slideIndex = 1}    
+            slides[slideIndex-1].style.display = "block";  
+            setTimeout(showSlides, 3500); // Change image every 3.5 seconds
+        }
+    </script>
+</body>
+</html>

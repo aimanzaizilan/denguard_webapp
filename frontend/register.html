@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denguard Register</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* === RESET & BASE STYLES === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            
+            /* === PAGE BACKGROUND === */
+            /* Matching your Login Page */
+            background: linear-gradient(rgba(0, 10, 30, 0.5), rgba(0, 10, 30, 0.5)), url('network.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        /* === MAIN CARD CONTAINER === */
+        #login-screen-wrapper {
+            display: flex;
+            max-width: 850px;
+            width: 100%;
+            background: transparent; 
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* === LEFT SIDE: WHITE GLASS FORM === */
+        .login-form-side {
+            flex: 1;
+            padding: 35px;
+            
+            /* White Glass: 70% opacity */
+            background: rgba(255, 255, 255, 0.7); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px);
+            
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Brand Logo */
+        .brand-logo {
+            color: #1e3a8a;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .login-form-side h2 {
+            font-size: 1.8em;
+            color: #111;
+            margin-bottom: 20px;
+            text-shadow: 0 1px 1px rgba(255,255,255,0.5);
+        }
+
+        /* === INPUTS === */
+        .input-group { margin-bottom: 15px; }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 700;
+            color: #222;
+            font-size: 0.9em;
+        }
+        .input-wrapper { position: relative; }
+        
+        .input-wrapper input {
+            width: 100%;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, 0.6); 
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .input-wrapper input:focus { 
+            border-color: #2563eb; 
+            background: white; 
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #444;
+            cursor: pointer;
+            padding: 5px;
+            font-size: 0.9em;
+        }
+
+        /* Buttons */
+        #register-btn {
+            width: 100%;
+            padding: 12px;
+            background: #1e40af;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            box-shadow: 0 4px 10px rgba(30, 64, 175, 0.3);
+            margin-top: 10px;
+        }
+        #register-btn:hover { background: #1e3a8a; }
+
+        .toggle-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #333;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        .toggle-link span { color: #1e40af; font-weight: 700; }
+
+        /* === RIGHT SIDE: BLUE GLASS BRANDING === */
+        .login-brand-side {
+            flex: 1;
+            
+            /* === BLUE GLASS EFFECT === */
+            background: rgba(30, 64, 175, 0.65); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 35px;
+            text-align: center;
+        }
+
+        .login-brand-side h1 {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            font-weight: 800;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .login-brand-side p {
+            font-size: 1em;
+            opacity: 0.95;
+            max-width: 350px;
+            margin-bottom: 30px;
+            font-weight: 500;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.2);
+        }
+
+        .illustration {
+            max-width: 55%;
+            height: auto;
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.4));
+            transition: transform 0.5s;
+        }
+        
+        .login-brand-side:hover .illustration { transform: scale(1.05); }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 800px) {
+            #login-screen-wrapper { flex-direction: column; max-width: 450px; }
+            .login-brand-side { padding: 30px 20px; min-height: 250px; order: -1; /* Puts branding on top for mobile */ }
+            .login-brand-side h1 { font-size: 1.8em; }
+            .login-form-side { padding: 30px; }
+            .illustration { max-width: 40%; margin-top: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen-wrapper">
+        
+        <div class="login-form-side">
+            <div class="brand-logo">
+                <i class="fas fa-shield-virus"></i> DENGUARD
+            </div>
+
+            <h2>Create Account</h2>
+
+            <form id="register-form">
+                <div class="input-group">
+                    <label for="register-email">Email Address</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="register-email" placeholder="e.g., newuser@example.com" required>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="register-password">Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="register-password" placeholder="Create a password" required>
+                        <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="confirm-password" placeholder="Repeat your password" required>
+                    </div>
+                </div>
+                
+                <p id="register-error" style="color: #b91c1c; text-align: center; margin-bottom: 10px; font-size: 0.85em; min-height: 15px; font-weight: 700;"></p>
+                
+                <button type="submit" id="register-btn">Sign Up</button>
+                
+                <a href="index.html" class="toggle-link">
+                    Already have an account? <span>Log In</span>
+                </a>
+            </form>
+        </div>
+
+        <div class="login-brand-side">
+            <h1>Join the Prevention Network.</h1>
+            <p>Help protect your community by contributing to Malaysia's dengue data.</p>
+            
+            <img src="shield.jfif" alt="Denguard Protection Shield" class="illustration">
+        </div>
+        
+    </div>
+
+    <script>
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('register-password');
+
+        if (togglePassword) {
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+        }
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

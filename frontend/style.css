@@ -1,0 +1,558 @@
+/* --- GLOBAL STYLING --- */
+* {
+    box-sizing: border-box; /* Better layout sizing */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Cleaner font */
+    background-color: #f0f0f0;
+}
+
+/* --- LOGIN & REGISTER PAGE STYLING --- */
+#login-screen-wrapper {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+#branding-panel {
+    flex: 1;
+    background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%); /* Your branding red */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 30px;
+    text-align: center;
+}
+
+#branding-panel .icon-wrapper {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+#branding-panel .fa-crosshairs {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 5rem;
+}
+
+#branding-panel .fa-mosquito {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    color: white;
+}
+
+#branding-panel h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#branding-panel p {
+    margin-top: 15px;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Styles for both Login and Register forms */
+.form-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 5%;
+    background-color: #ffffff; /* Add white background */
+}
+
+.form-wrapper form {
+    width: 100%;
+    max-width: 400px; /* Constrain form width */
+}
+
+.form-wrapper h1 {
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+/* Common input styles */
+label {
+    display: block;
+    color: #555;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #C0392B; /* Theme color on focus */
+    background: white;
+    box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+}
+
+.input-wrapper {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #999;
+}
+
+.forgot-password {
+    display: inline-block;
+    color: #007bff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    margin-bottom: 25px;
+}
+
+/* Common button styles */
+button {
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+     transform: translateY(-2px);
+}
+
+#login-btn,
+#create-account-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #C0392B;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+#login-btn:hover,
+#create-account-btn:hover {
+     background-color: #A93226; /* Darker red */
+}
+
+
+.toggle-link {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #007bff;
+    text-decoration: underline;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* --- NEW NAVIGATION LAYOUT STYLES --- */
+
+/* This wrapper holds the sidebar and content */
+#app-container {
+    display: flex;
+    min-height: 100vh; /* Full height */
+    background-color: #f0f0f0; /* Match body bg */
+}
+
+/* The Sidebar */
+#sidebar {
+    width: 260px; /* Set sidebar width */
+    background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%); /* Your branding red */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0; /* Prevents sidebar from shrinking */
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+/* Sidebar Logo/Header */
+#sidebar-header {
+    padding: 25px 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#sidebar-header h1 {
+    margin: 0;
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+#sidebar-header p {
+    margin: 5px 0 0;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/* Sidebar Navigation Links */
+.nav-links {
+    list-style: none;
+    padding: 20px 0;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.nav-link {
+    display: block;
+    text-decoration: none;
+    color: white;
+    padding: 15px 25px;
+    font-size: 1.1em;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+    border-left: 4px solid transparent;
+}
+
+.nav-link:hover {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Style for the link of the page you are currently on */
+.nav-link.active {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-left: 4px solid #ffffff;
+    font-weight: 700;
+}
+
+/* Admin links are hidden by default */
+.admin-link {
+    display: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Separator for admin section */
+}
+
+/* Sidebar Logout Button */
+#logout-button.nav-link {
+    background-color: rgba(0,0,0,0.2);
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+}
+#logout-button.nav-link:hover {
+     background-color: rgba(0, 0, 0, 0.4);
+}
+
+
+/* Main Content Area */
+#main-content {
+    flex-grow: 1; /* Takes up remaining space */
+    padding: 30px;
+    overflow-y: auto; /* Allows content to scroll if it's too long */
+    height: 100vh; /* Full viewport height */
+}
+
+/* Main content wrapper for all pages */
+.content-wrapper {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Ensure FontAwesome icons show up */
+.nav-link i {
+    margin-right: 12px;
+    width: 20px; /* Align text */
+}
+
+/* --- DASHBOARD & CARD STYLES --- */
+
+/* Links on the main dashboard */
+.feature-link-card {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    text-decoration: none;
+    color: #333;
+    display: block;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.feature-link-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+ .feature-link-card h2 {
+     margin-top: 0;
+     margin-bottom: 10px;
+     color: #C0392B;
+     font-size: 1.3em;
+ }
+ .feature-link-card p {
+     font-size: 0.95em;
+     color: #555;
+ }
+
+/* Map styling */
+ #map, #map-override {
+     height: 400px;
+     width: 100%;
+     margin-bottom: 30px;
+     border-radius: 8px;
+     border: 1px solid #ccc;
+     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+ }
+
+/* Prediction History & Forecast List Cards */
+.prediction-card, .forecast-card {
+    background: #fdfdfd;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+}
+.prediction-card h3, .forecast-card h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #333;
+}
+.prediction-card p, .forecast-card p {
+    margin: 5px 0;
+}
+.prediction-card hr {
+    margin: 10px 0;
+    border: 0;
+    border-top: 1px solid #eee;
+}
+
+/* --- ALERT CARD STYLES --- */
+.alert-card {
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.system-alert {
+    background-color: #f8d7da; /* Light red */
+    border-left: 5px solid #dc3545; /* Red border */
+    color: #721c24;
+}
+.user-alert {
+    background-color: #e2e3e5; /* Light grey */
+    border-left: 5px solid #6c757d; /* Grey border */
+    color: #343a40;
+}
+.alert-card h4 {
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+.alert-card p {
+    margin: 0 0 5px;
+}
+.alert-card small {
+    display: block;
+    margin-top: 10px;
+    color: #6c757d;
+    font-size: 0.85em;
+    text-transform: capitalize;
+}
+
+/* --- ADMIN FORM STYLES --- */
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Admin Alert Page Form */
+.add-alert-container {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+.add-alert-container h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* Admin Map Override Page Form */
+.override-controls {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #eee;
+}
+.override-controls label {
+    margin-right: 10px;
+    font-weight: bold;
+}
+.radio-group label {
+    margin-right: 15px;
+    font-weight: normal;
+}
+#override-status {
+    margin-top: 15px;
+    font-weight: bold;
+    min-height: 1.2em; /* Reserve space for message */
+}
+/* --- NEW NAVIGATION LAYOUT STYLES --- */
+
+/* This wrapper holds the sidebar and content */
+#app-container {
+    display: flex;
+    min-height: 100vh; /* Full height */
+    background-color: #f0f0f0; /* Match body bg */
+}
+
+/* The Sidebar */
+#sidebar {
+    width: 260px; /* Set sidebar width */
+    background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%); /* Your branding red */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0; /* Prevents sidebar from shrinking */
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+/* Sidebar Logo/Header */
+#sidebar-header {
+    padding: 25px 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#sidebar-header h1 {
+    margin: 0;
+    font-size: 1.8em;
+    font-weight: 700;
+}
+
+#sidebar-header p {
+    margin: 5px 0 0;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/* Sidebar Navigation Links */
+.nav-links {
+    list-style: none;
+    padding: 20px 0;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.nav-link {
+    display: block;
+    text-decoration: none;
+    color: white;
+    padding: 15px 25px;
+    font-size: 1.1em;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+    border-left: 4px solid transparent;
+}
+
+.nav-link:hover {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* Style for the link of the page you are currently on */
+.nav-link.active {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-left: 4px solid #ffffff;
+    font-weight: 700;
+}
+
+/* Admin links are hidden by default */
+.admin-link {
+    display: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Separator for admin section */
+}
+
+/* Sidebar Logout Button */
+#logout-button.nav-link {
+    background-color: rgba(0,0,0,0.2);
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+}
+#logout-button.nav-link:hover {
+     background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Main Content Area */
+#main-content {
+    flex-grow: 1; /* Takes up remaining space */
+    padding: 30px;
+    overflow-y: auto; /* Allows content to scroll */
+    height: 100vh; /* Full viewport height */
+}
+
+/* Main content wrapper for all pages */
+.content-wrapper {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Ensure FontAwesome icons show up */
+.nav-link i {
+    margin-right: 12px;
+    width: 20px; /* Align text */
+}
+
+/* Fix for form/card layouts inside the new wrapper */
+.dashboard-container {
+    padding: 0; /* Remove old padding */
+}
+
+/* --- NEW CHART CONTAINER STYLE --- */
+.chart-container {
+  position: relative;
+  width: 100%;       /* This makes it flexible */
+  max-width: 800px;  /* This sets the MAXIMUM size. Change 800px to 600px if you want it smaller */
+  margin: 20px auto; /* This centers it on the page */
+}

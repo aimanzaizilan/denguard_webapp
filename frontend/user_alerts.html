@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denguard - System Alerts</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* === RESET & BASE STYLES === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(0, 10, 30, 0.3), rgba(0, 10, 30, 0.3)), url('network.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            overflow: hidden; 
+        }
+
+        /* === SIDEBAR === */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: rgba(30, 64, 175, 0.65); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 25px;
+        }
+        
+        .logo-img { 
+            width: 140px; height: auto; border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .nav-links { list-style: none; flex: 1; }
+        .nav-links li { margin-bottom: 8px; }
+
+        .nav-links a {
+            display: flex; align-items: center; padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.9); text-decoration: none;
+            border-radius: 12px; transition: all 0.3s;
+            font-weight: 600; font-size: 0.95rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 255, 255, 0.25); color: white;
+            transform: translateX(5px); box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-links i { width: 30px; font-size: 1.1em; text-align: center; margin-right: 5px; }
+        
+        .logout-container { margin-top: auto; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; }
+        .logout-btn {
+            width: 100%; padding: 12px; background: rgba(220, 38, 38, 0.75); 
+            color: white; border: none; border-radius: 10px; cursor: pointer;
+            font-weight: bold; display: flex; align-items: center; justify-content: center;
+            gap: 10px; transition: all 0.3s;
+        }
+        .logout-btn:hover { background: rgba(220, 38, 38, 1); }
+
+        /* === MAIN CONTENT === */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 30px;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .header {
+            margin-bottom: 30px; color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .header h1 { font-size: 2.5rem; font-weight: 700; }
+        .header p { opacity: 0.9; }
+
+        /* === ALERTS CONTAINER === */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            min-height: 400px;
+        }
+
+        .card-header {
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 25px; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 15px;
+        }
+        .card-header h3 { color: #1e3a8a; font-size: 1.5rem; font-weight: 700; }
+
+        /* === ALERT ITEMS STYLING === */
+        #user-alerts-list-container {
+            display: flex; flex-direction: column; gap: 15px;
+        }
+
+        .alert-card {
+            background: white; border-radius: 12px; padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-left: 6px solid #ccc;
+            transition: transform 0.2s;
+        }
+        .alert-card:hover { transform: translateX(5px); }
+        
+        /* System alerts (Admin Broadcasts) = Red */
+        .system-alert { border-left-color: #c0392b; background: #fff5f5; } 
+        
+        /* General alerts = Blue */
+        .user-alert { border-left-color: #2980b9; background: #f0f8ff; } 
+
+        .alert-card h4 { margin-bottom: 8px; color: #333; font-size: 1.2rem; }
+        .alert-card p { color: #555; margin-bottom: 10px; line-height: 1.5; font-size: 1.05rem; }
+        .alert-card small { color: #888; font-size: 0.9rem; display: block; text-align: right; font-style: italic; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .sidebar { width: 70px; padding: 20px 10px; }
+            .logo-img { width: 45px; } 
+            .logo-text, .link-text { display: none; }
+            .main-content { margin-left: 70px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo-container">
+            <img src="232665234.png" alt="Denguard Logo" class="logo-img">
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i class="fas fa-home"></i> <span class="link-text">Dashboard</span></a></li>
+            <li><a href="forecast.html"><i class="fas fa-calendar-alt"></i> <span class="link-text">5-Day Forecast</span></a></li>
+            <li><a href="history.html"><i class="fas fa-history"></i> <span class="link-text">Prediction History</span></a></li>
+            
+            <li><a href="user_alerts.html" class="active"><i class="fas fa-exclamation-triangle"></i> <span class="link-text">View Alerts</span></a></li>
+            
+            <li><a href="analytics.html"><i class="fas fa-chart-pie"></i> <span class="link-text">Analytics</span></a></li>
+            <li><a href="education.html"><i class="fas fa-book-medical"></i> <span class="link-text">Prevention Hub</span></a></li>
+            
+            <li class="admin-link" style="display: none;"><a href="prediction.html"><i class="fas fa-virus"></i> <span class="link-text">Admin: Predict</span></a></li>
+            <li class="admin-link" style="display: none;"><a href="admin_map_override.html"><i class="fas fa-map-marked-alt"></i> <span class="link-text">Admin: Map</span></a></li>
+            <li class="admin-link" style="display: none;"><a href="admin_alerts.html"><i class="fas fa-bullhorn"></i> <span class="link-text">Admin: Alerts</span></a></li>
+        </ul>
+
+        <div class="logout-container">
+            <button id="logout-button" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> <span class="link-text">Log Out</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="header">
+            <h1>Active Alerts</h1>
+            <p>Official announcements and high-risk warnings.</p>
+        </div>
+
+        <div class="glass-card">
+            <div class="card-header">
+                <h3><i class="fas fa-bell"></i> Notification Feed</h3>
+            </div>
+            
+            <div id="user-alerts-list-container">
+                <p style="text-align: center; color: #666; font-style: italic; margin-top: 20px;">
+                    <i class="fas fa-sync fa-spin"></i> Checking for alerts...
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

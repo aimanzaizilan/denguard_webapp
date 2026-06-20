@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denguard Admin - AI Prediction</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* === RESET & BASE STYLES === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(rgba(0, 10, 30, 0.3), rgba(0, 10, 30, 0.3)), url('network.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            overflow: hidden; 
+        }
+
+        /* === SIDEBAR === */
+        .sidebar {
+            width: 260px;
+            height: 100vh;
+            background: rgba(30, 64, 175, 0.65); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 25px;
+        }
+        
+        .logo-img { 
+            width: 140px; height: auto; border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .nav-links { list-style: none; flex: 1; }
+        .nav-links li { margin-bottom: 8px; }
+
+        .nav-links a {
+            display: flex; align-items: center; padding: 12px 15px;
+            color: rgba(255, 255, 255, 0.9); text-decoration: none;
+            border-radius: 12px; transition: all 0.3s;
+            font-weight: 600; font-size: 0.95rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 255, 255, 0.25); color: white;
+            transform: translateX(5px); box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .nav-links i { width: 30px; font-size: 1.1em; text-align: center; margin-right: 5px; }
+        
+        .logout-container { margin-top: auto; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px; }
+        .logout-btn {
+            width: 100%; padding: 12px; background: rgba(220, 38, 38, 0.75); 
+            color: white; border: none; border-radius: 10px; cursor: pointer;
+            font-weight: bold; display: flex; align-items: center; justify-content: center;
+            gap: 10px; transition: all 0.3s;
+        }
+        .logout-btn:hover { background: rgba(220, 38, 38, 1); }
+
+        /* === MAIN CONTENT === */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 30px;
+            height: 100vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            margin-bottom: 30px; color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .header h1 { font-size: 2.5rem; font-weight: 700; }
+        .header p { opacity: 0.9; }
+
+        /* === PREDICTION LAYOUT === */
+        .prediction-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* === FORM CARD === */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .card-header h3 { 
+            color: #1e3a8a; font-size: 1.4rem; font-weight: 700; 
+            margin-bottom: 25px; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 15px;
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #333; }
+        
+        .form-control {
+            width: 100%; padding: 12px; border-radius: 10px;
+            border: 1px solid #ccc; font-size: 1rem; background: white;
+            transition: 0.3s;
+        }
+        .form-control:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 5px rgba(37, 99, 235, 0.3); }
+
+        .btn-predict {
+            width: 100%; padding: 14px; background: #2563eb;
+            color: white; border: none; border-radius: 10px;
+            font-size: 16px; font-weight: bold; cursor: pointer;
+            transition: 0.3s; margin-top: 10px;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-predict:hover { background: #1d4ed8; transform: translateY(-2px); }
+
+        /* === RESULT BOX === */
+        .result-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            display: flex; flex-direction: column; justify-content: center;
+            min-width: 300px;
+            flex: 1;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        #prediction-result h3 { font-size: 2rem; margin-bottom: 10px; }
+        #prediction-result p { font-size: 1.1rem; color: #555; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .sidebar { width: 70px; padding: 20px 10px; }
+            .logo-img { width: 45px; } 
+            .logo-text, .link-text { display: none; }
+            .main-content { margin-left: 70px; }
+            .prediction-container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo-container">
+            <img src="232665234.png" alt="Denguard Logo" class="logo-img">
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="dashboard.html"><i class="fas fa-home"></i> <span class="link-text">Dashboard</span></a></li>
+            <li><a href="forecast.html"><i class="fas fa-calendar-alt"></i> <span class="link-text">5-Day Forecast</span></a></li>
+            <li><a href="history.html"><i class="fas fa-history"></i> <span class="link-text">Prediction History</span></a></li>
+            <li><a href="user_alerts.html"><i class="fas fa-exclamation-triangle"></i> <span class="link-text">View Alerts</span></a></li>
+            <li><a href="analytics.html"><i class="fas fa-chart-pie"></i> <span class="link-text">Analytics</span></a></li>
+            <li><a href="education.html"><i class="fas fa-book-medical"></i> <span class="link-text">Prevention Hub</span></a></li>
+            
+            <li class="admin-link"><a href="prediction.html" class="active"><i class="fas fa-virus"></i> <span class="link-text">Admin: Predict</span></a></li>
+            <li class="admin-link"><a href="admin_map_override.html"><i class="fas fa-map-marked-alt"></i> <span class="link-text">Admin: Map</span></a></li>
+            <li class="admin-link"><a href="admin_alerts.html"><i class="fas fa-bullhorn"></i> <span class="link-text">Admin: Alerts</span></a></li>
+        </ul>
+
+        <div class="logout-container">
+            <button id="logout-button" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> <span class="link-text">Log Out</span>
+            </button>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="header">
+            <h1>Manual Risk Prediction</h1>
+            <p>Input environmental data to test the AI model's assessment.</p>
+        </div>
+
+        <div class="prediction-container">
+            
+            <div class="glass-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-calculator"></i> Environmental Data</h3>
+                </div>
+                
+                <form id="prediction-form">
+                    <div class="form-group">
+                        <label for="pred-location">Target State:</label>
+                        <select id="pred-location" class="form-control" required>
+                            <option value="" disabled selected>Loading states...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pred-temp">Avg. Temperature (°C):</label>
+                        <input type="number" id="pred-temp" class="form-control" placeholder="e.g. 32" step="0.1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pred-humid">Humidity (%):</label>
+                        <input type="number" id="pred-humid" class="form-control" placeholder="e.g. 80" step="0.1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pred-rain">Rainfall (mm):</label>
+                        <input type="number" id="pred-rain" class="form-control" placeholder="e.g. 150" step="0.1" required>
+                    </div>
+
+                    <button type="submit" class="btn-predict">
+                        <i class="fas fa-microchip"></i> Run AI Prediction
+                    </button>
+                </form>
+            </div>
+
+            <div class="result-box">
+                <i class="fas fa-robot" style="font-size: 3em; color: #2563eb; margin-bottom: 20px;"></i>
+                <div id="prediction-result">
+                    <h3 style="color: #666;">Ready</h3>
+                    <p>Enter data and click predict to see the risk level.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
