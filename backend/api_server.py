@@ -18,7 +18,7 @@ MODEL_PATH = 'dengue_rf_model.joblib'
 SCALER_PATH = 'scaler.joblib' 
 LAG_PERIODS = [1, 2, 4] 
 CLIMATE_COLS = ['temp', 'humidity', 'rainfall'] 
-WEATHER_API_KEY = '1b43109465f64a902c80308ec7ed68b9'
+WEATHER_API_KEY = ' '
 DENGUE_DATA_FILE = 'raw_dengue_cases.csv'
 CLIMATE_DATA_FILE = 'climate new.csv'
 
